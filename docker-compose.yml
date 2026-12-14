@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    image: ${APP_IMAGE:-devops-ete-notes}:${APP_TAG:-1.0.0}
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://${MONGO_USER:-notes}:${MONGO_PASSWORD:-notes-pass}@mongo:27017/notes?authSource=admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-notes}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-notes-pass}
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+# The database is only reachable from the "backend" network; its port is not published.
+networks:
+  backend:
+
+# Named volume: notes survive `docker compose down` and container re-creation.
+volumes:
+  mongo-data:

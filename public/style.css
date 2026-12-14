@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+main {
+  max-width: 36rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #999;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  border: 1px solid #222;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.remove {
+  padding: 0.2rem 0.6rem;
+  background: #fff;
+  color: #222;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #ddd;
+}
+
+li time {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+#status {
+  min-height: 1.2em;
+  margin: 0.5rem 0 0;
+  color: #a00;
+  font-size: 0.9rem;
+}
