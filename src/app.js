@@ -17,6 +17,10 @@ function createApp(store) {
     }
   });
 
+  app.get("/version", (req, res) => {
+    res.json({ version: require("../package.json").version });
+  });
+
   app.get("/api/notes", async (req, res) => {
     res.json(await store.list());
   });
@@ -27,7 +31,9 @@ function createApp(store) {
       return res.status(400).json({ error: "text is required" });
     }
     if (text.length > MAX_NOTE_LENGTH) {
-      return res.status(400).json({ error: `text must be at most ${MAX_NOTE_LENGTH} characters` });
+      return res
+        .status(400)
+        .json({ error: `text must be at most ${MAX_NOTE_LENGTH} characters` });
     }
     res.status(201).json(await store.add(text));
   });
